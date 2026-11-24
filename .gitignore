@@ -1,0 +1,22 @@
+# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# VS Code
+.vscode/
+
+# Local configuration with database password
+appsettings.json
+appsettings.*.json
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log

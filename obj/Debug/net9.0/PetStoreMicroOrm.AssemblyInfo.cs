@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PetStoreMicroOrm")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+836e0be0103e7fbb40c4bee22203a71dbd99cb3e")]
 [assembly: System.Reflection.AssemblyProductAttribute("PetStoreMicroOrm")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PetStoreMicroOrm")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
