@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("d1cedd0c-daed-47a2-994b-81998aa45410")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("PetStoreMicroOrm")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+05f3ad89e4a18c14a3c6ea46f1098f0361e8891f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c9465fdacefdd0080c4dd5d041a1072a25d745e7")]
 [assembly: System.Reflection.AssemblyProductAttribute("PetStoreMicroOrm")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PetStoreMicroOrm")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

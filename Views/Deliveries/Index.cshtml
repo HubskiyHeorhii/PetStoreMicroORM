@@ -1,0 +1,95 @@
+﻿@model PetStoreMicroORM.Models.ViewModels.Deliveries.DeliveryListViewModel
+
+@{
+    ViewData["Title"] = "Поставки";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Поставки</h1>
+        <p>Облік надходження товарів від постачальників</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Зареєструвати поставку</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Усього поставок</span>
+        <strong class="stat-value">@Model.TotalDeliveries</strong>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-label">Отримано одиниць товару</span>
+        <strong class="stat-value">@Model.TotalDeliveredQuantity</strong>
+    </div>
+
+    <div class="stat-card">
+        <span class="stat-label">Загальна закупівельна вартість</span>
+        <strong class="stat-value">@Model.TotalPurchaseCost.ToString("N2") ₴</strong>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Історія поставок</h2>
+    </div>
+
+    @if (Model.Deliveries.Any())
+    {
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Дата</th>
+                        <th>Постачальник</th>
+                        <th>Товар</th>
+                        <th>Кількість</th>
+                        <th>Закупівельна ціна</th>
+                        <th>Загальна вартість</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var delivery in Model.Deliveries)
+                    {
+                        <tr>
+                            <td>@delivery.Id</td>
+                            <td>@delivery.DeliveryDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td><strong>@delivery.SupplierName</strong></td>
+                            <td>@delivery.ProductName</td>
+                            <td>@delivery.Quantity</td>
+                            <td>@delivery.PurchasePrice.ToString("N2") ₴</td>
+                            <td>
+                                <strong>
+                                    @((delivery.Quantity * delivery.PurchasePrice).ToString("N2")) ₴
+                                </strong>
+                            </td>
+                            <td class="actions">
+                                <a asp-action="Details"
+                                   asp-route-id="@delivery.Id"
+                                   class="btn btn-secondary">Перегляд</a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@delivery.Id"
+                                   class="btn btn-warning">Змінити</a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@delivery.Id"
+                                   class="btn btn-danger">Видалити</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <h3>Поставок поки немає</h3>
+            <p>Зареєструйте перше надходження товару від постачальника.</p>
+            <a asp-action="Create" class="btn btn-primary">Зареєструвати поставку</a>
+        </div>
+    }
+</div>

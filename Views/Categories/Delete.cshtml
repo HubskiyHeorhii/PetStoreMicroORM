@@ -1,0 +1,50 @@
+﻿@model PetStoreMicroORM.Models.Entities.Category
+
+@{
+    ViewData["Title"] = "Видалення категорії";
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Видалення категорії</h2>
+        <p>Перевірте інформацію перед видаленням</p>
+    </div>
+</div>
+
+<div class="form-container">
+    <div class="alert alert-danger">
+        Увага! Видалення категорії може бути неможливим,
+        якщо до неї прив'язані товари.
+    </div>
+
+    <dl>
+        <dt>ID категорії</dt>
+        <dd>@Model.Id</dd>
+
+        <dt>Назва</dt>
+        <dd><strong>@Model.Name</strong></dd>
+
+        <dt>Опис</dt>
+        <dd>
+            @(string.IsNullOrWhiteSpace(Model.Description)
+                ? "Не вказано"
+                : Model.Description)
+        </dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">
+                Підтвердити видалення
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Скасувати
+            </a>
+        </div>
+    </form>
+</div>

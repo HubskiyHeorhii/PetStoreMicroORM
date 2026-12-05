@@ -1,0 +1,95 @@
+﻿@model PetStoreMicroORM.Models.ViewModels.Suppliers.SupplierListViewModel
+
+@{
+    ViewData["Title"] = "Постачальники";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Постачальники</h1>
+        <p>Управління постачальниками товарів зоомагазину</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Додати постачальника</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Усього постачальників</span>
+        <strong class="stat-value">@Model.TotalSuppliers</strong>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Список постачальників</h2>
+    </div>
+
+    <form asp-action="Index" method="get" class="search-form">
+        <input type="text"
+               name="search"
+               value="@Model.Search"
+               class="form-control"
+               placeholder="Пошук за назвою, телефоном або email..." />
+
+        <button type="submit" class="btn btn-primary">Знайти</button>
+        <a asp-action="Index" class="btn btn-secondary">Скинути</a>
+    </form>
+
+    @if (Model.Suppliers.Any())
+    {
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Назва</th>
+                        <th>Телефон</th>
+                        <th>Email</th>
+                        <th>Адреса</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tbody>
+    @{
+        var suppliers = Model.Suppliers.ToList();
+    }
+
+    @for (var i = 0; i < suppliers.Count; i++)
+    {
+        var supplier = suppliers[i];
+
+        <tr>
+            <td>@(i + 1)</td>
+                            <td><strong>@supplier.Name</strong></td>
+                            <td>@supplier.Phone</td>
+                            <td>@supplier.Email</td>
+                            <td>@supplier.Address</td>
+                            <td class="actions">
+                                <a asp-action="Details"
+                                   asp-route-id="@supplier.Id"
+                                   class="btn btn-secondary">Перегляд</a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@supplier.Id"
+                                   class="btn btn-warning">Змінити</a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@supplier.Id"
+                                   class="btn btn-danger">Видалити</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <h3>Постачальників не знайдено</h3>
+            <p>Змініть пошуковий запит або додайте нового постачальника.</p>
+            <a asp-action="Create" class="btn btn-primary">Додати постачальника</a>
+        </div>
+    }
+</div>

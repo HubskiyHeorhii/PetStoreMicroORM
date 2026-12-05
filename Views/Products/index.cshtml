@@ -1,0 +1,181 @@
+﻿@model PetStoreMicroORM.Models.ViewModels.Products.ProductListViewModel
+
+@{
+    ViewData["Title"] = "Товари";
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Каталог товарів</h2>
+        <p>Управління асортиментом зоомагазину</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Додати товар
+    </a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <h3>Товарів знайдено</h3>
+            <div class="stat-icon">📦</div>
+        </div>
+        <p class="stat-value">@Model.TotalProducts</p>
+        <div class="stat-description">За поточними фільтрами</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <h3>Залишок</h3>
+            <div class="stat-icon">📊</div>
+        </div>
+        <p class="stat-value">@Model.TotalStock</p>
+        <div class="stat-description">Одиниць товару</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <h3>Вартість запасів</h3>
+            <div class="stat-icon">💰</div>
+        </div>
+        <p class="stat-value">@Model.TotalInventoryValue.ToString("N2") ₴</p>
+        <div class="stat-description">За поточним списком товарів</div>
+    </div>
+</div>
+
+<section class="panel">
+    <div class="panel-header">
+        <h3>Пошук і фільтрація</h3>
+    </div>
+
+    <form asp-action="Index" method="get" class="search-form">
+        <input type="text"
+               name="search"
+               value="@Model.Search"
+               class="form-control"
+               placeholder="Назва товару..." />
+
+        <select name="categoryId" class="form-control">
+            <option value="">Усі категорії</option>
+
+            @foreach (var category in Model.Categories)
+            {
+                if (Model.SelectedCategoryId == category.Id)
+                {
+                    <option value="@category.Id" selected>
+                        @category.Name
+                    </option>
+                }
+                else
+                {
+                    <option value="@category.Id">
+                        @category.Name
+                    </option>
+                }
+            }
+        </select>
+
+        <button type="submit" class="btn btn-primary">
+            Застосувати
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Очистити
+        </a>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h3>Список товарів</h3>
+        <span class="text-muted">@Model.TotalProducts записів</span>
+    </div>
+
+    @if (Model.Products.Any())
+    {
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Назва</th>
+                        <th>Категорія</th>
+                        <th>Тип тварини</th>
+                        <th>Ціна</th>
+                        <th>Залишок</th>
+                        <th>Стан</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var product in Model.Products)
+                    {
+                        <tr>
+                            <td>@product.Id</td>
+                            <td><strong>@product.Name</strong></td>
+                            <td>@(product.CategoryName ?? "—")</td>
+                            <td>@product.AnimalType</td>
+                            <td>@product.Price.ToString("N2") ₴</td>
+                            <td>@product.StockQuantity</td>
+
+                            <td>
+                                @if (product.StockQuantity == 0)
+                                {
+                                    <span class="status-badge status-danger">
+                                        Немає
+                                    </span>
+                                }
+                                else if (product.StockQuantity <= 5)
+                                {
+                                    <span class="status-badge status-warning">
+                                        Мало
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-success">
+                                        У наявності
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-secondary btn-sm">
+                                        Деталі
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-primary btn-sm">
+                                        Змінити
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-danger btn-sm">
+                                        Видалити
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <p>Товарів за заданими параметрами не знайдено.</p>
+
+            <a asp-action="Create" class="btn btn-primary">
+                Додати перший товар
+            </a>
+        </div>
+    }
+</section>

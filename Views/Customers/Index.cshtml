@@ -1,0 +1,88 @@
+﻿@model PetStoreMicroORM.Models.ViewModels.Customers.CustomerListViewModel
+
+@{
+    ViewData["Title"] = "Клієнти";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Клієнти</h1>
+        <p>Управління клієнтами зоомагазину</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Додати клієнта</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Усього клієнтів</span>
+        <strong class="stat-value">@Model.TotalCustomers</strong>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Список клієнтів</h2>
+    </div>
+
+    <form asp-action="Index" method="get" class="search-form">
+        <input type="text"
+               name="search"
+               value="@Model.Search"
+               class="form-control"
+               placeholder="Пошук за ПІБ, телефоном або email..." />
+
+        <button type="submit" class="btn btn-primary">Знайти</button>
+        <a asp-action="Index" class="btn btn-secondary">Скинути</a>
+    </form>
+
+    @if (Model.Customers.Any())
+    {
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>ПІБ</th>
+                        <th>Телефон</th>
+                        <th>Email</th>
+                        <th>Знижка</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var customer in Model.Customers)
+                    {
+                        <tr>
+                            <td>@customer.Id</td>
+                            <td><strong>@customer.FullName</strong></td>
+                            <td>@customer.Phone</td>
+                            <td>@customer.Email</td>
+                            <td>@customer.DiscountPercent.ToString("0.##")%</td>
+                            <td class="actions">
+                                <a asp-action="Details"
+                                   asp-route-id="@customer.Id"
+                                   class="btn btn-secondary">Перегляд</a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@customer.Id"
+                                   class="btn btn-warning">Змінити</a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@customer.Id"
+                                   class="btn btn-danger">Видалити</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <h3>Клієнтів не знайдено</h3>
+            <p>Спробуйте змінити пошуковий запит або додайте нового клієнта.</p>
+            <a asp-action="Create" class="btn btn-primary">Додати клієнта</a>
+        </div>
+    }
+</div>

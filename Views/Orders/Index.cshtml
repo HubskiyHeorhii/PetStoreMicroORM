@@ -1,0 +1,101 @@
+﻿
+@model PetStoreMicroORM.Models.ViewModels.Orders.OrderListViewModel
+
+@{
+    ViewData["Title"] = "Замовлення";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Замовлення</h1>
+        <p>Керування замовленнями покупців</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Створити замовлення</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Усього замовлень</span>
+        <strong class="stat-value">@Model.TotalOrders</strong>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Список замовлень</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>№ замовлення</th>
+                    <th>Дата</th>
+                    <th>Покупець</th>
+                    <th>Статус</th>
+                    <th>Знижка</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Orders.Any())
+                {
+                    @foreach (var order in Model.Orders)
+                    {
+                        var statusName = order.Status switch
+                        {
+                            "New" => "Нове",
+                            "Processing" => "В обробці",
+                            "Completed" => "Виконане",
+                            "Cancelled" => "Скасоване",
+                            _ => order.Status
+                        };
+
+                        <tr>
+                            <td><strong>#@order.Id</strong></td>
+                            <td>@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@order.CustomerName</td>
+                            <td>
+                                <span class="status-badge">@statusName</span>
+                            </td>
+                            <td>@order.DiscountPercent.ToString("0.##")%</td>
+                            <td>
+                                <div class="actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@order.Id"
+                                       class="btn btn-secondary btn-sm">Перегляд</a>
+
+                                    @if (order.Status != "Completed" && order.Status != "Cancelled")
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@order.Id"
+                                           class="btn btn-warning btn-sm">Редагувати</a>
+                                    }
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@order.Id"
+                                       class="btn btn-danger btn-sm">Видалити</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6">Замовлень поки немає.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

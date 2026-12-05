@@ -1,0 +1,51 @@
+﻿@model PetStoreMicroORM.Models.Entities.Delivery
+
+@{
+    ViewData["Title"] = "Видалити поставку";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Видалення поставки</h1>
+        <p>Перевірте інформацію перед підтвердженням</p>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">← До списку</a>
+</div>
+
+<div class="panel">
+    <div class="alert alert-danger">
+        <strong>Увага!</strong> Ви збираєтеся видалити запис про поставку.
+        Цю дію не можна буде скасувати.
+    </div>
+
+    <h2>Поставка №@Model.Id</h2>
+
+    <dl>
+        <dt>Дата поставки</dt>
+        <dd>@Model.DeliveryDate.ToString("dd.MM.yyyy HH:mm")</dd>
+
+        <dt>Постачальник</dt>
+        <dd>@Model.SupplierName</dd>
+
+        <dt>Товар</dt>
+        <dd>@Model.ProductName</dd>
+
+        <dt>Кількість</dt>
+        <dd>@Model.Quantity</dd>
+
+        <dt>Закупівельна ціна</dt>
+        <dd>@Model.PurchasePrice.ToString("N2") ₴</dd>
+
+        <dt>Загальна вартість</dt>
+        <dd>@((Model.Quantity * Model.PurchasePrice).ToString("N2")) ₴</dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">
+                Підтвердити видалення
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+        </div>
+    </form>
+</div>

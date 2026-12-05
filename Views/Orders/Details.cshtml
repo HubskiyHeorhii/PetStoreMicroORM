@@ -1,0 +1,138 @@
+@model PetStoreMicroORM.Models.ViewModels.Orders.OrderDetailsViewModel
+
+@{
+    ViewData["Title"] = "Деталі замовлення";
+
+    var status = Model.Order.Status;
+    var isFinalStatus = status == "Cancelled" || status == "Completed";
+
+    var statusName = status switch
+    {
+        "New" => "Нове",
+        "Processing" => "В обробці",
+        "Completed" => "Виконане",
+        "Cancelled" => "Скасоване",
+        _ => status
+    };
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Замовлення #@Model.Order.Id</h1>
+        <p>Детальна інформація про замовлення</p>
+    </div>
+    <div>
+        @if (!isFinalStatus)
+        {
+            <a asp-action="Edit"
+               asp-route-id="@Model.Order.Id"
+               class="btn btn-primary">Редагувати</a>
+        }
+        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="panel">
+    <p><strong>Покупець:</strong> @Model.Order.CustomerName</p>
+    <p><strong>Дата:</strong> @Model.Order.OrderDate.ToString("dd.MM.yyyy HH:mm")</p>
+    <p><strong>Статус:</strong> <span class="status-badge">@statusName</span></p>
+    <p><strong>Знижка:</strong> @Model.Order.DiscountPercent%</p>
+</div>
+
+@if (!isFinalStatus)
+{
+    <div class="panel">
+        <h3>Управління статусом</h3>
+
+        <form asp-action="UpdateStatus"
+              asp-route-id="@Model.Order.Id"
+              method="post"
+              onsubmit="return confirm('Підтвердити зміну статусу замовлення?');">
+
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label for="status">Наступний статус</label>
+
+                <select id="status" name="status" class="form-control" required>
+                    @if (status == "New")
+                    {
+                        <option value="Processing">В обробці</option>
+                    }
+                    @if (status == "Processing")
+                    {
+                        <option value="Completed">Виконане</option>
+                    }
+                    <option value="Cancelled">Скасувати замовлення</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Підтвердити зміну
+            </button>
+        </form>
+
+        <p class="text-muted">
+            Після скасування товари автоматично повертаються на склад.
+            Виконане або скасоване замовлення не можна змінити.
+        </p>
+    </div>
+}
+else
+{
+    <div class="panel">
+        <p>
+            @if (status == "Cancelled")
+            {
+                <strong>Замовлення скасоване. Редагування та зміна статусу недоступні.</strong>
+            }
+            else
+            {
+                <strong>Замовлення виконане. Редагування та зміна статусу недоступні.</strong>
+            }
+        </p>
+    </div>
+}
+
+<div class="panel">
+    <h3>Позиції замовлення</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Кількість</th>
+                    <th>Ціна за одиницю</th>
+                    <th>Сума</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.UnitPrice.ToString("N2") грн</td>
+                        <td>@((item.Quantity * item.UnitPrice).ToString("N2")) грн</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <p><strong>Загальна кількість товарів:</strong> @Model.TotalItems</p>
+    <p><strong>Проміжна сума:</strong> @Model.Subtotal.ToString("N2") грн</p>
+    <p><strong>Знижка:</strong> @Model.DiscountAmount.ToString("N2") грн</p>
+    <h3>До сплати: @Model.Total.ToString("N2") грн</h3>
+</div>

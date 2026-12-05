@@ -1,0 +1,45 @@
+﻿@model PetStoreMicroORM.Models.Entities.Customer
+
+@{
+    ViewData["Title"] = "Видалити клієнта";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Видалення клієнта</h1>
+        <p>Перевірте інформацію перед підтвердженням</p>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">← До списку</a>
+</div>
+
+<div class="panel">
+    <div class="alert alert-danger">
+        <strong>Увага!</strong> Ви збираєтеся видалити цього клієнта.
+        Якщо він має зареєстровані замовлення, база даних може заборонити видалення.
+    </div>
+
+    <h2>@Model.FullName</h2>
+
+    <dl>
+        <dt>Ідентифікатор</dt>
+        <dd>@Model.Id</dd>
+
+        <dt>Телефон</dt>
+        <dd>@Model.Phone</dd>
+
+        <dt>Email</dt>
+        <dd>@Model.Email</dd>
+
+        <dt>Знижка</dt>
+        <dd>@Model.DiscountPercent.ToString("0.##")%</dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">
+                Підтвердити видалення
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+        </div>
+    </form>
+</div>

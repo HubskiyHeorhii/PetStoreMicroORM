@@ -1,0 +1,104 @@
+﻿@model PetStoreMicroORM.Models.ViewModels.Categories.CategoryListViewModel
+
+@{
+    ViewData["Title"] = "Категорії";
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Категорії товарів</h2>
+        <p>Управління категоріями зоомагазину</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Додати категорію
+    </a>
+</div>
+
+<div class="stats-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+    <div class="stat-card">
+        <div class="stat-card-top">
+            <h3>Усього категорій</h3>
+            <div class="stat-icon">🏷️</div>
+        </div>
+        <p class="stat-value">@Model.TotalCategories</p>
+        <div class="stat-description">Категорій у системі</div>
+    </div>
+</div>
+
+<form asp-action="Index" method="get" class="search-form">
+    <input type="text"
+           name="search"
+           value="@Model.Search"
+           class="form-control"
+           placeholder="Пошук категорії..." />
+
+    <button type="submit" class="btn btn-primary">
+        Знайти
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Очистити
+    </a>
+</form>
+
+<section class="panel">
+    <div class="panel-header">
+        <h3>Список категорій</h3>
+        <span class="text-muted">@Model.Categories.Count() записів</span>
+    </div>
+
+    @if (Model.Categories.Any())
+    {
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Назва</th>
+                        <th>Опис</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <tr>
+                            <td>@category.Id</td>
+                            <td><strong>@category.Name</strong></td>
+                            <td>
+                                @(string.IsNullOrWhiteSpace(category.Description)
+                                    ? "—"
+                                    : category.Description)
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <a asp-action="Edit"
+                                       asp-route-id="@category.Id"
+                                       class="btn btn-secondary btn-sm">
+                                        Редагувати
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@category.Id"
+                                       class="btn btn-danger btn-sm">
+                                        Видалити
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <p>Категорій не знайдено.</p>
+            <a asp-action="Create" class="btn btn-primary">
+                Створити першу категорію
+            </a>
+        </div>
+    }
+</section>

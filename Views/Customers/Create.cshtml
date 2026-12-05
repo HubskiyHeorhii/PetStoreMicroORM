@@ -1,0 +1,56 @@
+﻿@model PetStoreMicroORM.Models.ViewModels.Customers.CustomerFormViewModel
+
+@{
+    ViewData["Title"] = "Додати клієнта";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Новий клієнт</h1>
+        <p>Заповніть контактну інформацію клієнта</p>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">← До списку</a>
+</div>
+
+<div class="form-container">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="form-group">
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" class="form-control"
+                   placeholder="Наприклад, Іван Петренко" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Phone"></label>
+            <input asp-for="Phone" class="form-control"
+                   placeholder="+380..." />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control"
+                   placeholder="example@email.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DiscountPercent"></label>
+            <input asp-for="DiscountPercent" type="number"
+                   class="form-control" min="0" max="100" step="0.01" />
+            <span asp-validation-for="DiscountPercent" class="text-danger"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Зберегти клієнта</button>
+            <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

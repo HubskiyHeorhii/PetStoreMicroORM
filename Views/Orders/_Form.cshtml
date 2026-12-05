@@ -1,0 +1,192 @@
+@model PetStoreMicroORM.Models.ViewModels.Orders.OrderFormViewModel
+
+@{
+    var isEdit = Model.Id > 0;
+    var action = isEdit ? "Edit" : "Create";
+}
+
+<form asp-action="@action" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="form-container">
+        <div class="form-group">
+            <label asp-for="OrderDate">Дата замовлення</label>
+            <input asp-for="OrderDate" type="datetime-local" class="form-control"
+                   value="@Model.OrderDate.ToString("yyyy-MM-ddTHH:mm")" />
+            <span asp-validation-for="OrderDate" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CustomerId">Покупець</label>
+            <select asp-for="CustomerId" class="form-control">
+                <option value="">Оберіть покупця</option>
+                @foreach (var customer in Model.Customers)
+                {
+                    <option value="@customer.Id"
+                            data-discount="@customer.DiscountPercent"
+                            selected="@(customer.Id == Model.CustomerId)">
+                        @customer.FullName — знижка @customer.DiscountPercent%
+                    </option>
+                }
+            </select>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Статус замовлення</label>
+
+            @if (isEdit)
+            {
+                <input class="form-control"
+                       value="@(Model.Status == "New" ? "Нове" :
+                                Model.Status == "Processing" ? "В обробці" :
+                                Model.Status == "Completed" ? "Виконане" :
+                                Model.Status == "Cancelled" ? "Скасоване" :
+                                Model.Status)"
+                       readonly />
+                <input asp-for="Status" type="hidden" />
+                <small>Статус змінюється окремо на сторінці деталей замовлення.</small>
+            }
+            else
+            {
+                <input asp-for="Status" type="hidden" value="New" />
+                <input class="form-control" value="Нове" readonly />
+            }
+        </div>
+    </div>
+
+    <h3>Товари замовлення</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Кількість</th>
+                    <th>Дія</th>
+                </tr>
+            </thead>
+            <tbody id="orderItems">
+                @for (var i = 0; i < Model.Items.Count; i++)
+                {
+                    <tr class="order-item-row">
+                        <td>
+                            <select name="Items[@i].ProductId" class="form-control" required>
+                                <option value="">Оберіть товар</option>
+                                @foreach (var product in Model.Products)
+                                {
+                                    <option value="@product.Id"
+                                            selected="@(product.Id == Model.Items[i].ProductId)">
+                                        @product.Name — @product.Price.ToString("0.00") грн
+                                        (залишок: @product.StockQuantity)
+                                    </option>
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <input name="Items[@i].Quantity"
+                                   type="number"
+                                   min="1"
+                                   value="@Model.Items[i].Quantity"
+                                   class="form-control"
+                                   required />
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-danger remove-item">Видалити</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <button type="button" id="addItem" class="btn btn-secondary">
+        + Додати товар
+    </button>
+
+    <template id="itemTemplate">
+        <tr class="order-item-row">
+            <td>
+                <select name="Items[__index__].ProductId" class="form-control" required>
+                    <option value="">Оберіть товар</option>
+                    @foreach (var product in Model.Products)
+                    {
+                        <option value="@product.Id">
+                            @product.Name — @product.Price.ToString("0.00") грн
+                            (залишок: @product.StockQuantity)
+                        </option>
+                    }
+                </select>
+            </td>
+            <td>
+                <input name="Items[__index__].Quantity"
+                       type="number" min="1" value="1"
+                       class="form-control" required />
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger remove-item">Видалити</button>
+            </td>
+        </tr>
+    </template>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+            @(isEdit ? "Зберегти зміни" : "Створити замовлення")
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+    </div>
+</form>
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const itemsContainer = document.getElementById("orderItems");
+        const template = document.getElementById("itemTemplate");
+
+        function renumberItems() {
+            const rows = itemsContainer.querySelectorAll(".order-item-row");
+
+            rows.forEach((row, index) => {
+                row.querySelectorAll("select, input").forEach(element => {
+                    element.name = element.name.replace(
+                        /Items\[\d+\]/,
+                        `Items[${index}]`
+                    );
+                });
+            });
+        }
+
+        document.getElementById("addItem").addEventListener("click", () => {
+            const index = itemsContainer.querySelectorAll(".order-item-row").length;
+            const html = template.innerHTML.replaceAll("__index__", index);
+
+            itemsContainer.insertAdjacentHTML("beforeend", html);
+        });
+
+        itemsContainer.addEventListener("click", event => {
+            if (event.target.classList.contains("remove-item")) {
+                const rows = itemsContainer.querySelectorAll(".order-item-row");
+
+                if (rows.length > 1) {
+                    event.target.closest("tr").remove();
+                    renumberItems();
+                }
+            }
+        });
+
+        const customerSelect = document.getElementById("CustomerId");
+        const discountDisplay = document.getElementById("discountDisplay");
+
+        function updateDiscount() {
+            const option = customerSelect.options[customerSelect.selectedIndex];
+            discountDisplay.value = option?.dataset.discount
+                ? option.dataset.discount + "%"
+                : "0%";
+        }
+
+        customerSelect.addEventListener("change", updateDiscount);
+        updateDiscount();
+    </script>

@@ -1,0 +1,44 @@
+﻿@model PetStoreMicroORM.Models.Entities.Customer
+
+@{
+    ViewData["Title"] = "Інформація про клієнта";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Інформація про клієнта</h1>
+        <p>Детальні контактні дані та персональна знижка</p>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">← До списку</a>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>@Model.FullName</h2>
+    </div>
+
+    <dl>
+        <dt>Ідентифікатор</dt>
+        <dd>@Model.Id</dd>
+
+        <dt>ПІБ</dt>
+        <dd>@Model.FullName</dd>
+
+        <dt>Телефон</dt>
+        <dd>@Model.Phone</dd>
+
+        <dt>Електронна пошта</dt>
+        <dd>@Model.Email</dd>
+
+        <dt>Персональна знижка</dt>
+        <dd>@Model.DiscountPercent.ToString("0.##")%</dd>
+    </dl>
+
+    <div class="form-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id"
+           class="btn btn-warning">Редагувати</a>
+
+        <a asp-action="Delete" asp-route-id="@Model.Id"
+           class="btn btn-danger">Видалити</a>
+    </div>
+</div>

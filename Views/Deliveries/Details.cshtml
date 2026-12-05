@@ -1,0 +1,52 @@
+﻿@model PetStoreMicroORM.Models.Entities.Delivery
+
+@{
+    ViewData["Title"] = "Інформація про поставку";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Інформація про поставку</h1>
+        <p>Детальні відомості про отриманий товар</p>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">← До списку</a>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Поставка №@Model.Id</h2>
+    </div>
+
+    <dl>
+        <dt>Ідентифікатор</dt>
+        <dd>@Model.Id</dd>
+
+        <dt>Дата поставки</dt>
+        <dd>@Model.DeliveryDate.ToString("dd.MM.yyyy HH:mm")</dd>
+
+        <dt>Постачальник</dt>
+        <dd>@Model.SupplierName</dd>
+
+        <dt>Товар</dt>
+        <dd>@Model.ProductName</dd>
+
+        <dt>Кількість</dt>
+        <dd>@Model.Quantity</dd>
+
+        <dt>Закупівельна ціна за одиницю</dt>
+        <dd>@Model.PurchasePrice.ToString("N2") ₴</dd>
+
+        <dt>Загальна закупівельна вартість</dt>
+        <dd>
+            <strong>@((Model.Quantity * Model.PurchasePrice).ToString("N2")) ₴</strong>
+        </dd>
+    </dl>
+
+    <div class="form-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id"
+           class="btn btn-warning">Редагувати</a>
+
+        <a asp-action="Delete" asp-route-id="@Model.Id"
+           class="btn btn-danger">Видалити</a>
+    </div>
+</div>

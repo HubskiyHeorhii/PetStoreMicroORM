@@ -1,0 +1,76 @@
+﻿@model PetStoreMicroORM.Models.Entities.Product
+
+@{
+    ViewData["Title"] = "Інформація про товар";
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Інформація про товар</h2>
+        <p>Детальні характеристики товару №@Model.Id</p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        ← До товарів
+    </a>
+</div>
+
+<section class="panel">
+    <div class="panel-header">
+        <h3>@Model.Name</h3>
+
+        @if (Model.StockQuantity == 0)
+        {
+            <span class="status-badge status-danger">Немає в наявності</span>
+        }
+        else if (Model.StockQuantity <= 5)
+        {
+            <span class="status-badge status-warning">Малий залишок</span>
+        }
+        else
+        {
+            <span class="status-badge status-success">У наявності</span>
+        }
+    </div>
+
+    <dl>
+        <dt>Ідентифікатор</dt>
+        <dd>@Model.Id</dd>
+
+        <dt>Назва товару</dt>
+        <dd>@Model.Name</dd>
+
+        <dt>Категорія</dt>
+        <dd>@(Model.CategoryName ?? "—")</dd>
+
+        <dt>Тип тварини</dt>
+        <dd>@Model.AnimalType</dd>
+
+        <dt>Ціна</dt>
+        <dd><strong>@Model.Price.ToString("N2") ₴</strong></dd>
+
+        <dt>Кількість на складі</dt>
+        <dd>@Model.StockQuantity шт.</dd>
+
+        <dt>Загальна вартість запасу цього товару</dt>
+        <dd>
+            <strong>
+                @((Model.Price * Model.StockQuantity).ToString("N2")) ₴
+            </strong>
+        </dd>
+    </dl>
+
+    <div class="form-actions">
+        <a asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
+            Редагувати
+        </a>
+
+        <a asp-action="Delete"
+           asp-route-id="@Model.Id"
+           class="btn btn-danger">
+            Видалити
+        </a>
+    </div>
+</section>

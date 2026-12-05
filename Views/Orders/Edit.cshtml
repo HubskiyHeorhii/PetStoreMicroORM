@@ -1,0 +1,14 @@
+﻿@model PetStoreMicroORM.Models.ViewModels.Orders.OrderFormViewModel
+
+@{
+    ViewData["Title"] = "Редагування замовлення";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Редагування замовлення #@Model.Id</h1>
+        <p>Змініть покупця, статус або склад замовлення</p>
+    </div>
+</div>
+
+<partial name="_Form" model="Model" />

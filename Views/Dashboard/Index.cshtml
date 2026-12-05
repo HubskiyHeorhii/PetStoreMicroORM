@@ -1,0 +1,272 @@
+@model PetStoreMicroORM.Models.ViewModels.Dashboard.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Панель керування";
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Огляд магазину</h2>
+        <p>Основні показники роботи зоомагазину</p>
+    </div>
+
+    <a asp-controller="Products" asp-action="Create"
+       class="btn btn-primary">
+        + Додати товар
+    </a>
+</div>
+
+@if (Model == null)
+{
+    <div class="alert alert-danger">
+        Не вдалося завантажити дані панелі керування.
+    </div>
+}
+else
+{
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <h3>Усього товарів</h3>
+                <div class="stat-icon">📦</div>
+            </div>
+            <p class="stat-value">@Model.TotalProducts</p>
+            <div class="stat-description">Товарних позицій у каталозі</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <h3>Категорії</h3>
+                <div class="stat-icon">🏷️</div>
+            </div>
+            <p class="stat-value">@Model.TotalCategories</p>
+            <div class="stat-description">Категорій товарів</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <h3>Клієнти</h3>
+                <div class="stat-icon">👥</div>
+            </div>
+            <p class="stat-value">@Model.TotalCustomers</p>
+            <div class="stat-description">Зареєстрованих клієнтів</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <h3>Постачальники</h3>
+                <div class="stat-icon">🚚</div>
+            </div>
+            <p class="stat-value">@Model.TotalSuppliers</p>
+            <div class="stat-description">Партнерів магазину</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <h3>Замовлення</h3>
+                <div class="stat-icon">🛒</div>
+            </div>
+            <p class="stat-value">@Model.TotalOrders</p>
+            <div class="stat-description">Усього оформлених замовлень</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <h3>Очікують обробки</h3>
+                <div class="stat-icon">⏳</div>
+            </div>
+            <p class="stat-value">@Model.PendingOrders</p>
+            <div class="stat-description">Нові та очікувані замовлення</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <h3>Залишок товарів</h3>
+                <div class="stat-icon">📊</div>
+            </div>
+            <p class="stat-value">@Model.TotalStockQuantity</p>
+            <div class="stat-description">Одиниць товару на складі</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <h3>Низькі залишки</h3>
+                <div class="stat-icon">⚠️</div>
+            </div>
+            <p class="stat-value">@Model.LowStockProducts</p>
+            <div class="stat-description">Товарів із залишком до 5 одиниць</div>
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <section class="panel">
+            <div class="panel-header">
+                <h3>Фінансова статистика</h3>
+            </div>
+
+            <div class="stat-card">
+                <h3>Загальний дохід</h3>
+                <p class="stat-value">
+                    @Model.TotalRevenue.ToString("N2") ₴
+                </p>
+            </div>
+
+            <div class="stat-card" style="margin-top: 15px;">
+                <h3>Дохід за поточний місяць</h3>
+                <p class="stat-value">
+                    @Model.MonthlyRevenue.ToString("N2") ₴
+                </p>
+            </div>
+
+            <div class="stat-card" style="margin-top: 15px;">
+                <h3>Вартість товарів на складі</h3>
+                <p class="stat-value">
+                    @Model.InventoryValue.ToString("N2") ₴
+                </p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h3>Найпопулярніші товари</h3>
+                <a asp-controller="Products" asp-action="Index">Каталог →</a>
+            </div>
+
+            @if (Model.TopProducts != null && Model.TopProducts.Any())
+            {
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Продано</th>
+                                <th>Дохід</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var product in Model.TopProducts)
+                            {
+                                <tr>
+                                    <td>@product.ProductName</td>
+                                    <td>@product.QuantitySold</td>
+                                    <td>@product.Revenue.ToString("N2") ₴</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    Поки немає даних про продажі.
+                </div>
+            }
+        </section>
+
+    </div>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h3>Останні замовлення</h3>
+            <a asp-controller="Orders" asp-action="Index">Усі замовлення →</a>
+        </div>
+
+        @if (Model.RecentOrders != null && Model.RecentOrders.Any())
+        {
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Дата</th>
+                            <th>Клієнт</th>
+                            <th>Статус</th>
+                            <th>Сума</th>
+                            <th>Дія</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in Model.RecentOrders)
+                        {
+                            <tr>
+                                <td>#@order.OrderId</td>
+                                <td>@order.OrderDate.ToString("dd.MM.yyyy")</td>
+                                <td>@order.CustomerName</td>
+                                <td>
+                                    <span class="status-badge">
+                                        @order.Status
+                                    </span>
+                                </td>
+                                <td>@order.TotalAmount.ToString("N2") ₴</td>
+                                <td>
+                                    <a asp-controller="Orders"
+                                       asp-action="Details"
+                                       asp-route-id="@order.OrderId"
+                                       class="btn btn-secondary btn-sm">
+                                        Переглянути
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                Замовлень поки немає.
+            </div>
+        }
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h3>Товари з низьким залишком</h3>
+            <a asp-controller="Products" asp-action="Index">Переглянути каталог →</a>
+        </div>
+
+        @if (Model.LowStockItems != null && Model.LowStockItems.Any())
+        {
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Товар</th>
+                            <th>Категорія</th>
+                            <th>Залишок</th>
+                            <th>Ціна</th>
+                            <th>Стан</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.LowStockItems)
+                        {
+                            <tr>
+                                <td>@item.ProductName</td>
+                                <td>@item.CategoryName</td>
+                                <td>@item.StockQuantity</td>
+                                <td>@item.Price.ToString("N2") ₴</td>
+                                <td>
+                                    <span class="status-badge status-warning">
+                                        Потрібне поповнення
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                Усі товари мають достатній залишок.
+            </div>
+        }
+    </section>
+}

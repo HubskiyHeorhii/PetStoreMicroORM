@@ -1,0 +1,31 @@
+﻿@model PetStoreMicroORM.Models.Entities.Order
+
+@{
+    ViewData["Title"] = "Видалення замовлення";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Видалення замовлення</h1>
+        <p>Підтвердіть видалення замовлення #@Model.Id</p>
+    </div>
+</div>
+
+<div class="panel">
+    <p><strong>Покупець:</strong> @Model.CustomerName</p>
+    <p><strong>Дата:</strong> @Model.OrderDate.ToString("dd.MM.yyyy HH:mm")</p>
+    <p><strong>Статус:</strong> @Model.Status</p>
+
+    <div class="alert alert-danger">
+        Після видалення замовлення його позиції буде видалено,
+        а кількість товарів автоматично повернеться на склад.
+    </div>
+
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <button type="submit" class="btn btn-danger">Підтвердити видалення</button>
+        <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+    </form>
+</div>

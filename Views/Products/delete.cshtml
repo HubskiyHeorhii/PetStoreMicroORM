@@ -1,0 +1,52 @@
+﻿@model PetStoreMicroORM.Models.Entities.Product
+
+@{
+    ViewData["Title"] = "Видалення товару";
+}
+
+<div class="page-heading">
+    <div>
+        <h2>Видалення товару</h2>
+        <p>Підтвердження видалення товару з каталогу</p>
+    </div>
+</div>
+
+<div class="form-container">
+    <div class="alert alert-danger">
+        Ви збираєтеся видалити товар. Якщо він уже використовується
+        в замовленнях або поставках, база даних може заборонити видалення.
+    </div>
+
+    <dl>
+        <dt>ID товару</dt>
+        <dd>@Model.Id</dd>
+
+        <dt>Назва</dt>
+        <dd><strong>@Model.Name</strong></dd>
+
+        <dt>Ціна</dt>
+        <dd>@Model.Price.ToString("N2") ₴</dd>
+
+        <dt>Залишок</dt>
+        <dd>@Model.StockQuantity шт.</dd>
+
+        <dt>Тип тварини</dt>
+        <dd>@Model.AnimalType</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">
+                Підтвердити видалення
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Скасувати
+            </a>
+        </div>
+    </form>
+</div>
