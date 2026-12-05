@@ -27,3 +27,4 @@ C:\Users\Asus\Desktop\PetStoreMicroORM\obj\Debug\net9.0\refint\PetStoreMicroOrm.
 C:\Users\Asus\Desktop\PetStoreMicroORM\obj\Debug\net9.0\PetStoreMicroOrm.pdb
 C:\Users\Asus\Desktop\PetStoreMicroORM\obj\Debug\net9.0\PetStoreMicroOrm.genruntimeconfig.cache
 C:\Users\Asus\Desktop\PetStoreMicroORM\obj\Debug\net9.0\ref\PetStoreMicroOrm.dll
+C:\Users\Asus\Desktop\PetStoreMicroORM\obj\Debug\net9.0\PetStoreMicroOrm.sourcelink.json

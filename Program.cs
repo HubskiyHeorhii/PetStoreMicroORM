@@ -1,36 +1,31 @@
-using PetStoreMicroORM.Data;
-using PetStoreMicroORM.Menus;
 
-namespace PetStoreMicroORM;
+var builder = WebApplication.CreateBuilder(args);
 
-public class Program
+// Реєстрація MVC
+builder.Services.AddControllersWithViews();
+
+// Підключення сервісів та репозиторіїв
+// Додамо їх до DI на наступному етапі.
+
+var app = builder.Build();
+
+if (!app.Environment.IsDevelopment())
 {
-    public static void Main(string[] args)
-    {
-        Console.OutputEncoding = System.Text.Encoding.UTF8;
-
-        Console.WriteLine("================================");
-        Console.WriteLine("   PET STORE MANAGEMENT SYSTEM");
-        Console.WriteLine("================================");
-
-        try
-        {
-            // Перевірка підключення до бази даних
-            using (var connection = DatabaseConnection.GetConnection())
-            {
-                connection.Open();
-
-                Console.WriteLine("Підключення до PostgreSQL успішне!");
-            }
-
-            // Запуск головного меню
-            MainMenu menu = new MainMenu();
-            menu.Show();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine("\nПомилка запуску програми!");
-            Console.WriteLine(ex.Message);
-        }
-    }
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
 }
+
+app.UseHttpsRedirection();
+
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthorization();
+
+// Маршрут за замовчуванням
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.Run();
